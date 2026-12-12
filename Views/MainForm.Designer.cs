@@ -1,0 +1,149 @@
+﻿namespace HoughTransform.Views
+{
+    partial class MainForm
+    {
+        /// <summary>
+        /// Wymagana zmienna projektanta.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Wyczyść wszystkie używane zasoby.
+        /// </summary>
+        /// <param name="disposing">prawda, jeżeli zarządzane zasoby powinny zostać zlikwidowane; Fałsz w przeciwnym wypadku.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Kod generowany przez Projektanta formularzy systemu Windows
+
+        /// <summary>
+        /// Metoda wymagana do obsługi projektanta — nie należy modyfikować
+        /// jej zawartości w edytorze kodu.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.loadImageButton = new System.Windows.Forms.Button();
+            this.startButton = new System.Windows.Forms.Button();
+            this.libraryPick = new System.Windows.Forms.CheckedListBox();
+            this.librariesLabel = new System.Windows.Forms.Label();
+            this.timeLabel = new System.Windows.Forms.Label();
+            this.threadCount = new System.Windows.Forms.ComboBox();
+            this.threadCountLabel = new System.Windows.Forms.Label();
+            this.SuspendLayout();
+            // 
+            // loadImageButton
+            // 
+            this.loadImageButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.loadImageButton.Location = new System.Drawing.Point(143, 192);
+            this.loadImageButton.Name = "loadImageButton";
+            this.loadImageButton.Size = new System.Drawing.Size(109, 23);
+            this.loadImageButton.TabIndex = 0;
+            this.loadImageButton.Text = "Wczytaj obraz";
+            this.loadImageButton.UseVisualStyleBackColor = true;
+            this.loadImageButton.Click += new System.EventHandler(this.loadImageButton_Click);
+            // 
+            // startButton
+            // 
+            this.startButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.startButton.Location = new System.Drawing.Point(608, 192);
+            this.startButton.Name = "startButton";
+            this.startButton.Size = new System.Drawing.Size(75, 23);
+            this.startButton.TabIndex = 1;
+            this.startButton.Text = "Start";
+            this.startButton.UseVisualStyleBackColor = true;
+            this.startButton.Click += new System.EventHandler(this.startButton_Click);
+            // 
+            // libraryPick
+            // 
+            this.libraryPick.FormattingEnabled = true;
+            this.libraryPick.Items.AddRange(new object[] {
+            "C#",
+            "ASM"});
+            this.libraryPick.Location = new System.Drawing.Point(285, 192);
+            this.libraryPick.Name = "libraryPick";
+            this.libraryPick.Size = new System.Drawing.Size(120, 34);
+            this.libraryPick.TabIndex = 2;
+            // 
+            // librariesLabel
+            // 
+            this.librariesLabel.AutoSize = true;
+            this.librariesLabel.Location = new System.Drawing.Point(282, 173);
+            this.librariesLabel.Name = "librariesLabel";
+            this.librariesLabel.Size = new System.Drawing.Size(93, 13);
+            this.librariesLabel.TabIndex = 3;
+            this.librariesLabel.Text = "Wybierz bibliotekę";
+            this.librariesLabel.Click += new System.EventHandler(this.librariesLabel_Click);
+            // 
+            // timeLabel
+            // 
+            this.timeLabel.AutoSize = true;
+            this.timeLabel.Location = new System.Drawing.Point(151, 290);
+            this.timeLabel.Name = "timeLabel";
+            this.timeLabel.Size = new System.Drawing.Size(33, 13);
+            this.timeLabel.TabIndex = 4;
+            this.timeLabel.Text = "Czas:";
+            this.timeLabel.Click += new System.EventHandler(this.timeLabel_Click);
+            // 
+            // threadCount
+            // 
+            this.threadCount.FormattingEnabled = true;
+            this.threadCount.Items.AddRange(new object[] {
+            "1",
+            "2",
+            "4",
+            "8",
+            "16",
+            "32",
+            "64"});
+            this.threadCount.Location = new System.Drawing.Point(441, 192);
+            this.threadCount.Name = "threadCount";
+            this.threadCount.Size = new System.Drawing.Size(121, 21);
+            this.threadCount.TabIndex = 5;
+            // 
+            // threadCountLabel
+            // 
+            this.threadCountLabel.AutoSize = true;
+            this.threadCountLabel.Location = new System.Drawing.Point(441, 173);
+            this.threadCountLabel.Name = "threadCountLabel";
+            this.threadCountLabel.Size = new System.Drawing.Size(78, 13);
+            this.threadCountLabel.TabIndex = 6;
+            this.threadCountLabel.Text = "Liczba wątków";
+            this.threadCountLabel.Click += new System.EventHandler(this.threadCountLabel_Click);
+            // 
+            // Form1
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.threadCountLabel);
+            this.Controls.Add(this.threadCount);
+            this.Controls.Add(this.timeLabel);
+            this.Controls.Add(this.librariesLabel);
+            this.Controls.Add(this.libraryPick);
+            this.Controls.Add(this.startButton);
+            this.Controls.Add(this.loadImageButton);
+            this.Name = "MainForm";
+            this.Text = "GUI";
+            this.Load += new System.EventHandler(this.MainForm_Load);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Button loadImageButton;
+        private System.Windows.Forms.Button startButton;
+        private System.Windows.Forms.CheckedListBox libraryPick;
+        private System.Windows.Forms.Label librariesLabel;
+        private System.Windows.Forms.Label timeLabel;
+        private System.Windows.Forms.ComboBox threadCount;
+        private System.Windows.Forms.Label threadCountLabel;
+    }
+}
