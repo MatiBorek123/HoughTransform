@@ -35,12 +35,14 @@
             this.timeLabel = new System.Windows.Forms.Label();
             this.threadCount = new System.Windows.Forms.ComboBox();
             this.threadCountLabel = new System.Windows.Forms.Label();
+            this.originalImage = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.originalImage)).BeginInit();
             this.SuspendLayout();
             // 
             // loadImageButton
             // 
             this.loadImageButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.loadImageButton.Location = new System.Drawing.Point(143, 192);
+            this.loadImageButton.Location = new System.Drawing.Point(136, 79);
             this.loadImageButton.Name = "loadImageButton";
             this.loadImageButton.Size = new System.Drawing.Size(109, 23);
             this.loadImageButton.TabIndex = 0;
@@ -51,7 +53,7 @@
             // startButton
             // 
             this.startButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.startButton.Location = new System.Drawing.Point(608, 192);
+            this.startButton.Location = new System.Drawing.Point(601, 79);
             this.startButton.Name = "startButton";
             this.startButton.Size = new System.Drawing.Size(75, 23);
             this.startButton.TabIndex = 1;
@@ -65,7 +67,7 @@
             this.libraryPick.Items.AddRange(new object[] {
             "C#",
             "ASM"});
-            this.libraryPick.Location = new System.Drawing.Point(285, 192);
+            this.libraryPick.Location = new System.Drawing.Point(278, 79);
             this.libraryPick.Name = "libraryPick";
             this.libraryPick.Size = new System.Drawing.Size(120, 34);
             this.libraryPick.TabIndex = 2;
@@ -73,7 +75,7 @@
             // librariesLabel
             // 
             this.librariesLabel.AutoSize = true;
-            this.librariesLabel.Location = new System.Drawing.Point(282, 173);
+            this.librariesLabel.Location = new System.Drawing.Point(275, 60);
             this.librariesLabel.Name = "librariesLabel";
             this.librariesLabel.Size = new System.Drawing.Size(93, 13);
             this.librariesLabel.TabIndex = 3;
@@ -83,7 +85,7 @@
             // timeLabel
             // 
             this.timeLabel.AutoSize = true;
-            this.timeLabel.Location = new System.Drawing.Point(151, 290);
+            this.timeLabel.Location = new System.Drawing.Point(144, 177);
             this.timeLabel.Name = "timeLabel";
             this.timeLabel.Size = new System.Drawing.Size(33, 13);
             this.timeLabel.TabIndex = 4;
@@ -101,7 +103,7 @@
             "16",
             "32",
             "64"});
-            this.threadCount.Location = new System.Drawing.Point(441, 192);
+            this.threadCount.Location = new System.Drawing.Point(434, 79);
             this.threadCount.Name = "threadCount";
             this.threadCount.Size = new System.Drawing.Size(121, 21);
             this.threadCount.TabIndex = 5;
@@ -109,18 +111,29 @@
             // threadCountLabel
             // 
             this.threadCountLabel.AutoSize = true;
-            this.threadCountLabel.Location = new System.Drawing.Point(441, 173);
+            this.threadCountLabel.Location = new System.Drawing.Point(434, 60);
             this.threadCountLabel.Name = "threadCountLabel";
             this.threadCountLabel.Size = new System.Drawing.Size(78, 13);
             this.threadCountLabel.TabIndex = 6;
             this.threadCountLabel.Text = "Liczba wątków";
             this.threadCountLabel.Click += new System.EventHandler(this.threadCountLabel_Click);
             // 
-            // Form1
+            // originalImage
+            // 
+            this.originalImage.Location = new System.Drawing.Point(127, 239);
+            this.originalImage.Name = "originalImage";
+            this.originalImage.Size = new System.Drawing.Size(194, 157);
+            this.originalImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.originalImage.TabIndex = 7;
+            this.originalImage.TabStop = false;
+            this.originalImage.Click += new System.EventHandler(this.originalImage_Click);
+            // 
+            // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.originalImage);
             this.Controls.Add(this.threadCountLabel);
             this.Controls.Add(this.threadCount);
             this.Controls.Add(this.timeLabel);
@@ -131,6 +144,7 @@
             this.Name = "MainForm";
             this.Text = "GUI";
             this.Load += new System.EventHandler(this.MainForm_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.originalImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -145,5 +159,6 @@
         private System.Windows.Forms.Label timeLabel;
         private System.Windows.Forms.ComboBox threadCount;
         private System.Windows.Forms.Label threadCountLabel;
+        private System.Windows.Forms.PictureBox originalImage;
     }
 }
