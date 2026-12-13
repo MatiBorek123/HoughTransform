@@ -80,7 +80,6 @@
             this.librariesLabel.Size = new System.Drawing.Size(93, 13);
             this.librariesLabel.TabIndex = 3;
             this.librariesLabel.Text = "Wybierz bibliotekę";
-            this.librariesLabel.Click += new System.EventHandler(this.librariesLabel_Click);
             // 
             // timeLabel
             // 
@@ -90,7 +89,6 @@
             this.timeLabel.Size = new System.Drawing.Size(33, 13);
             this.timeLabel.TabIndex = 4;
             this.timeLabel.Text = "Czas:";
-            this.timeLabel.Click += new System.EventHandler(this.timeLabel_Click);
             // 
             // threadCount
             // 
@@ -126,7 +124,6 @@
             this.originalImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.originalImage.TabIndex = 7;
             this.originalImage.TabStop = false;
-            this.originalImage.Click += new System.EventHandler(this.originalImage_Click);
             // 
             // MainForm
             // 
