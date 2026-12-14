@@ -18,7 +18,7 @@ namespace HoughTransform.Views
         // Custom EventArgs class to hold the file path of the loaded image
         public class ImageLoadRequestedEventArgs : EventArgs
         {
-            public string FilePath;
+            public string filePath;
         }
 
         public MainForm()
@@ -42,7 +42,7 @@ namespace HoughTransform.Views
         }
 
         // Event handler for the "Load Image" button click
-        private void loadImageButton_Click(object sender, EventArgs e)
+        private void LoadImageButton_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
             {
@@ -60,28 +60,27 @@ namespace HoughTransform.Views
                 }
 
                 // Validate the selected image
-                try
-                {
-                    ImageLoadRequested?.Invoke(sender, new ImageLoadRequestedEventArgs { FilePath = openFileDialog.FileName });
-                    using (var image = Image.FromFile(openFileDialog.FileName))
-                    {
-                        originalImage.Image = new Bitmap(image); // Display the loaded image in the PictureBox
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"An error occurred while validating the image: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
+                ImageLoadRequested?.Invoke(sender, new ImageLoadRequestedEventArgs { filePath = openFileDialog.FileName });
             }
         }
 
-        private void startButton_Click(object sender, EventArgs e)
+        // Method to display an image in the PictureBox
+        public void DisplayImage(Bitmap image)
+        {
+            originalImage.Image = new Bitmap(image); // Display the provided image in the PictureBox
+        }
+
+        public void ErrorMessage(string message)
+        {
+            MessageBox.Show(message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private void StartButton_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void threadCountLabel_Click(object sender, EventArgs e)
+        private void ThreadCountLabel_Click(object sender, EventArgs e)
         {
 
         }

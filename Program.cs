@@ -4,6 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using HoughTransform.Views;
+using HoughTransform.Models;
+using HoughTransform.Controllers;
 
 namespace HoughTransform
 {
@@ -17,7 +19,10 @@ namespace HoughTransform
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
+            
+            var mainForm = new MainForm();
+            var controller = new MainController(mainForm);
+            Application.Run(mainForm);
         }
     }
 }

@@ -48,7 +48,7 @@
             this.loadImageButton.TabIndex = 0;
             this.loadImageButton.Text = "Load Image";
             this.loadImageButton.UseVisualStyleBackColor = true;
-            this.loadImageButton.Click += new System.EventHandler(this.loadImageButton_Click);
+            this.loadImageButton.Click += new System.EventHandler(this.LoadImageButton_Click);
             // 
             // startButton
             // 
@@ -59,7 +59,7 @@
             this.startButton.TabIndex = 1;
             this.startButton.Text = "Start";
             this.startButton.UseVisualStyleBackColor = true;
-            this.startButton.Click += new System.EventHandler(this.startButton_Click);
+            this.startButton.Click += new System.EventHandler(this.StartButton_Click);
             // 
             // libraryPick
             // 
@@ -115,7 +115,7 @@
             this.threadCountLabel.Size = new System.Drawing.Size(78, 13);
             this.threadCountLabel.TabIndex = 6;
             this.threadCountLabel.Text = "Thread Count";
-            this.threadCountLabel.Click += new System.EventHandler(this.threadCountLabel_Click);
+            this.threadCountLabel.Click += new System.EventHandler(this.ThreadCountLabel_Click);
             // 
             // originalImage
             // 
