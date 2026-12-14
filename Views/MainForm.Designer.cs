@@ -46,7 +46,7 @@
             this.loadImageButton.Name = "loadImageButton";
             this.loadImageButton.Size = new System.Drawing.Size(109, 23);
             this.loadImageButton.TabIndex = 0;
-            this.loadImageButton.Text = "Wczytaj obraz";
+            this.loadImageButton.Text = "Load Image";
             this.loadImageButton.UseVisualStyleBackColor = true;
             this.loadImageButton.Click += new System.EventHandler(this.loadImageButton_Click);
             // 
@@ -65,7 +65,7 @@
             // 
             this.libraryPick.FormattingEnabled = true;
             this.libraryPick.Items.AddRange(new object[] {
-            "C#",
+            "C++",
             "ASM"});
             this.libraryPick.Location = new System.Drawing.Point(278, 79);
             this.libraryPick.Name = "libraryPick";
@@ -75,11 +75,12 @@
             // librariesLabel
             // 
             this.librariesLabel.AutoSize = true;
+            this.librariesLabel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.librariesLabel.Location = new System.Drawing.Point(275, 60);
             this.librariesLabel.Name = "librariesLabel";
             this.librariesLabel.Size = new System.Drawing.Size(93, 13);
             this.librariesLabel.TabIndex = 3;
-            this.librariesLabel.Text = "Wybierz bibliotekę";
+            this.librariesLabel.Text = "Select Library";
             // 
             // timeLabel
             // 
@@ -88,7 +89,7 @@
             this.timeLabel.Name = "timeLabel";
             this.timeLabel.Size = new System.Drawing.Size(33, 13);
             this.timeLabel.TabIndex = 4;
-            this.timeLabel.Text = "Czas:";
+            this.timeLabel.Text = "Time:";
             // 
             // threadCount
             // 
@@ -113,7 +114,7 @@
             this.threadCountLabel.Name = "threadCountLabel";
             this.threadCountLabel.Size = new System.Drawing.Size(78, 13);
             this.threadCountLabel.TabIndex = 6;
-            this.threadCountLabel.Text = "Liczba wątków";
+            this.threadCountLabel.Text = "Thread Count";
             this.threadCountLabel.Click += new System.EventHandler(this.threadCountLabel_Click);
             // 
             // originalImage

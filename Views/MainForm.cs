@@ -7,62 +7,71 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.IO;
 
 namespace HoughTransform.Views
 {
     public partial class MainForm : Form
     {
+        // Event to notify when a proper image has been loaded
+        public event EventHandler<ImageLoadRequestedEventArgs> ImageLoadRequested;
+
+        // Custom EventArgs class to hold the file path of the loaded image
+        public class ImageLoadRequestedEventArgs : EventArgs
+        {
+            public string FilePath;
+        }
+
         public MainForm()
         {
             InitializeComponent();
         }
-        // Dispose the image when the form is closing
-        protected override void OnFormClosing(FormClosingEventArgs e)
+
+        // Override the OnFormClosed method to dispose of the image when the form is closed
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            base.OnFormClosing(e);
-            if (originalImage.Image != null)
-            {
-                originalImage.Image.Dispose();
-            }
+            Image image = originalImage.Image;
+            originalImage.Image = null; // Remove the image from the PictureBox to avoid disposing it twice
+            image?.Dispose(); // Dispose of the image if it exists
+
+            base.OnFormClosed(e);
         }
 
         private void MainForm_Load(object sender, EventArgs e)
         {
 
         }
+
         // Event handler for the "Load Image" button click
         private void loadImageButton_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
             {
-                openFileDialog.Filter = "Pliki graficzne|*.jpg;*.jpeg;*.png;*.bmp|Wszystkie pliki|*.*"; // Filter for image files
-                openFileDialog.Title = "Wybierz obraz";
+                openFileDialog.Filter = "Image files|*.jpg;*.jpeg;*.png;*.bmp|All files|*.*"; // Filter for image files
+                openFileDialog.Title = "Select Image";
                 openFileDialog.CheckFileExists = true; // Ensure the file exists
+                openFileDialog.CheckPathExists = true; // Ensure the path exists
                 openFileDialog.Multiselect = false; // Allow only one file to be selected
-                if (openFileDialog.ShowDialog() != DialogResult.OK) // If the user cancels the dialog, exit the method
+                openFileDialog.RestoreDirectory = true; // Restore the original directory after closing the dialog
+
+                // If the user cancels the dialog, exit the method
+                if (openFileDialog.ShowDialog() != DialogResult.OK)
                 {
                     return;
                 }
+
+                // Validate the selected image
                 try
                 {
-                    // Load the selected image into a Bitmap and display it in the PictureBox
-                    Bitmap newImage;
-
-                    using (Image image = Image.FromFile(openFileDialog.FileName))
+                    ImageLoadRequested?.Invoke(sender, new ImageLoadRequestedEventArgs { FilePath = openFileDialog.FileName });
+                    using (var image = Image.FromFile(openFileDialog.FileName))
                     {
-                        newImage = new Bitmap(image);
+                        originalImage.Image = new Bitmap(image); // Display the loaded image in the PictureBox
                     }
-
-                    // Dispose of the old image if it exists to free up resources
-                    Image oldImage = originalImage.Image;
-                    originalImage.Image = newImage;
-                    oldImage?.Dispose();
                 }
                 catch (Exception ex)
                 {
-                    // Show an error message if there is an issue loading the image
-                    MessageBox.Show($"Wystąpił błąd podczas wczytywania obrazu: {ex.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"An error occurred while validating the image: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
             }
         }
