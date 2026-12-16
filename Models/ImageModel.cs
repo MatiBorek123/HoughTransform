@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace HoughTransform.Models
 {
-    public class ImageLoader
+    public class ImageModel
     {
         // Constants for validation 
         private const long MaxFileSize = 50L * 1024 * 1024; // 50 MB

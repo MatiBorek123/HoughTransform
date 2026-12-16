@@ -78,7 +78,7 @@
             this.librariesLabel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.librariesLabel.Location = new System.Drawing.Point(275, 60);
             this.librariesLabel.Name = "librariesLabel";
-            this.librariesLabel.Size = new System.Drawing.Size(93, 13);
+            this.librariesLabel.Size = new System.Drawing.Size(71, 13);
             this.librariesLabel.TabIndex = 3;
             this.librariesLabel.Text = "Select Library";
             // 
@@ -112,7 +112,7 @@
             this.threadCountLabel.AutoSize = true;
             this.threadCountLabel.Location = new System.Drawing.Point(434, 60);
             this.threadCountLabel.Name = "threadCountLabel";
-            this.threadCountLabel.Size = new System.Drawing.Size(78, 13);
+            this.threadCountLabel.Size = new System.Drawing.Size(72, 13);
             this.threadCountLabel.TabIndex = 6;
             this.threadCountLabel.Text = "Thread Count";
             this.threadCountLabel.Click += new System.EventHandler(this.ThreadCountLabel_Click);
