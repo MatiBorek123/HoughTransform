@@ -24,7 +24,7 @@ namespace HoughTransform.Controllers
 
         private void MainForm_ImageLoadRequested(object sender, MainForm.ImageLoadRequestedEventArgs e)
         {
-            if(!imageModel.TryLoad(e.filePath, out string errorMessage))
+            if(!imageModel.TryLoad(e.FilePath, out string errorMessage))
             {
                 mainForm.ErrorMessage(errorMessage);
                 return;

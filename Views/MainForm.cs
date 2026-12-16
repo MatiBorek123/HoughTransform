@@ -15,10 +15,22 @@ namespace HoughTransform.Views
         // Event to notify when a proper image has been loaded
         public event EventHandler<ImageLoadRequestedEventArgs> ImageLoadRequested;
 
+        // Event to notify when the user requests to start processing the image
+        public event EventHandler<StartProcessingRequestedEventArgs> StartProcessingRequested;
+
         // Custom EventArgs class to hold the file path of the loaded image
         public class ImageLoadRequestedEventArgs : EventArgs
         {
-            public string filePath;
+            public string FilePath { get; set; }
+        }
+
+        // Custom EventArgs class to hold the processing parameters
+        public class StartProcessingRequestedEventArgs : EventArgs
+        {
+            public int LibraryT { get; set; } // 0 for C++, 1 for Assembly, 2 for Both
+            public int ThreadCount { get; set; }
+            public int SobelThreshold { get; set; }
+            public int HoughThreshold { get; set; }
         }
 
         public MainForm()
@@ -60,7 +72,7 @@ namespace HoughTransform.Views
                 }
 
                 // Validate the selected image
-                ImageLoadRequested?.Invoke(sender, new ImageLoadRequestedEventArgs { filePath = openFileDialog.FileName });
+                ImageLoadRequested?.Invoke(sender, new ImageLoadRequestedEventArgs { FilePath = openFileDialog.FileName });
             }
         }
 
@@ -75,9 +87,42 @@ namespace HoughTransform.Views
             MessageBox.Show(message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
+        // Event handler for the "Start" button click
         private void StartButton_Click(object sender, EventArgs e)
         {
+            int tCount = threadCount.SelectedIndex; // Get the selected thread count (1-based index)
+            if (tCount == -1)
+            {
+                ErrorMessage("Please select a thread count.");
+                return;
+            }
+            int sThreshold = 100; // Default Sobel threshold TODO: Add a way to set this value in the UI
+            int hThreshold = 100; // Default Hough threshold TODO: Add a way to set this value in the UI
+            int library = libraryPick.SelectedItems.Count;
+            switch (library)
+            {
+                case 0:
+                    ErrorMessage("Please select a library to use for processing.");
+                    break;
+                case 1:
+                    if(libraryPick.SelectedIndex==0)
+                    { library = 0; } // C++
+                    else
+                    { library = 1; } // Assembly
+                    break;
+                case 2:
+                    library = 2; // Both
+                    break;
+            }
 
+            // Raise the StartProcessingRequested event with the selected parameters
+            StartProcessingRequested?.Invoke(sender, new StartProcessingRequestedEventArgs
+            {
+                LibraryT = library,
+                ThreadCount = tCount,
+                SobelThreshold = sThreshold,
+                HoughThreshold = hThreshold
+            });
         }
 
         private void ThreadCountLabel_Click(object sender, EventArgs e)
