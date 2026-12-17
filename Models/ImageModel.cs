@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -97,7 +98,7 @@ namespace HoughTransform.Models
                 return false;
             }
 
-            // Dimensions – header only, pixel data is not decoded yet
+            // Dimensions and pixel count
             fs.Position = 0;
             int width, height;
             using (var headerOnly = Image.FromStream(fs, false, false))
@@ -129,9 +130,24 @@ namespace HoughTransform.Models
             // Full data validation (detects corrupted / truncated files).
             // Done last, because it decodes everything – dimensions are already known to be safe.
             fs.Position = 0;
+
             using (var full = Image.FromStream(fs, false, true))
             {
-                // validateImageData = true throws for invalid data
+                bool formatMatches =
+                    (detected == DetectedFormat.Jpeg &&
+                     full.RawFormat.Equals(ImageFormat.Jpeg)) ||
+
+                    (detected == DetectedFormat.Png &&
+                     full.RawFormat.Equals(ImageFormat.Png)) ||
+
+                    (detected == DetectedFormat.Bmp &&
+                     full.RawFormat.Equals(ImageFormat.Bmp));
+
+                if (!formatMatches)
+                {
+                    errorMessage = "The decoded image format does not match the file signature.";
+                    return false;
+                }
             }
 
             fs.Position = 0; // ready for Load()
@@ -139,7 +155,7 @@ namespace HoughTransform.Models
         }
 
         /// <summary>
-        /// Detects the image format based on the magic bytes in the stream.
+        /// Detects the image format based on the file stream's magic bytes.
         /// </summary>
         /// <param name="s"></param>
         /// <returns></returns>
@@ -147,13 +163,30 @@ namespace HoughTransform.Models
         {
             byte[] header = new byte[8];
             s.Position = 0;
-            int read = s.Read(header, 0, header.Length);
 
-            if (read >= PngSig.Length && header.Take(PngSig.Length).SequenceEqual(PngSig))
+            int read = 0;
+
+            while (read < header.Length)
+            {
+                int bytesRead = s.Read(
+                    header, read, header.Length - read);
+
+                if (bytesRead == 0)
+                    break;
+
+                read += bytesRead;
+            }
+
+            if (read >= PngSig.Length &&
+                header.Take(PngSig.Length).SequenceEqual(PngSig))
                 return DetectedFormat.Png;
-            if (read >= JpegSig.Length && header.Take(JpegSig.Length).SequenceEqual(JpegSig))
+
+            if (read >= JpegSig.Length &&
+                header.Take(JpegSig.Length).SequenceEqual(JpegSig))
                 return DetectedFormat.Jpeg;
-            if (read >= BmpSig.Length && header.Take(BmpSig.Length).SequenceEqual(BmpSig))
+
+            if (read >= BmpSig.Length &&
+                header.Take(BmpSig.Length).SequenceEqual(BmpSig))
                 return DetectedFormat.Bmp;
 
             return DetectedFormat.Unknown;

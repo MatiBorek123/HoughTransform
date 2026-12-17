@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
 using System.Threading;
 
 namespace HoughTransform.Services
@@ -43,20 +42,11 @@ namespace HoughTransform.Services
 
             try
             {
-                int rowSize = width * bytesPerPixel;
-                byte[] pixels = new byte[rowSize * height];
-
-                // Pobranie pikseli obrazu
-                for (int y = 0; y < height; y++)
-                {
-                    Marshal.Copy(
-                        IntPtr.Add(data.Scan0, y * data.Stride),
-                        pixels, y * rowSize, rowSize);
-                }
+                IntPtr scan0 = data.Scan0;
+                int stride = data.Stride;
 
                 Thread[] workers = new Thread[threads];
 
-                // Utworzenie i uruchomienie wątków
                 for (int i = 0; i < threads; i++)
                 {
                     int startY = i * height / threads;
@@ -64,24 +54,25 @@ namespace HoughTransform.Services
 
                     workers[i] = new Thread(() =>
                         ConvertToGrayScale(
-                            pixels, width, bytesPerPixel, startY, endY));
-
-                    workers[i].Start();
+                            scan0, stride, width,
+                            bytesPerPixel, startY, endY));
                 }
 
-                // Oczekiwanie na zakończenie wątków
-                foreach (Thread worker in workers)
-                {
-                    worker.Join();
-                }
+                int startedThreads = 0;
 
-                // Zapis przetworzonych pikseli
-                for (int y = 0; y < height; y++)
+                try
                 {
-                    Marshal.Copy(
-                        pixels, y * rowSize,
-                        IntPtr.Add(data.Scan0, y * data.Stride),
-                        rowSize);
+                    for (; startedThreads < threads; startedThreads++)
+                    {
+                        workers[startedThreads].Start();
+                    }
+                }
+                finally
+                {
+                    for (int i = 0; i < startedThreads; i++)
+                    {
+                        workers[i].Join();
+                    }
                 }
             }
             finally
@@ -90,28 +81,28 @@ namespace HoughTransform.Services
             }
         }
 
-        private void ConvertToGrayScale(
-            byte[] pixels, int width, int bytesPerPixel,
-            int startY, int endY)
+        private unsafe void ConvertToGrayScale(
+            IntPtr scan0, int stride, int width,
+            int bytesPerPixel, int startY, int endY)
         {
+            byte* ptr = (byte*)scan0.ToPointer();
+
             for (int y = startY; y < endY; y++)
             {
+                byte* row = ptr + y * stride;
+
                 for (int x = 0; x < width; x++)
                 {
-                    int index = (y * width + x) * bytesPerPixel;
-
-                    byte b = pixels[index];
-                    byte g = pixels[index + 1];
-                    byte r = pixels[index + 2];
+                    byte* pixel = row + x * bytesPerPixel;
 
                     byte grayValue = (byte)(
-                        r * 0.299 +
-                        g * 0.587 +
-                        b * 0.114);
+                        pixel[2] * 0.299 +
+                        pixel[1] * 0.587 +
+                        pixel[0] * 0.114);
 
-                    pixels[index] = grayValue;
-                    pixels[index + 1] = grayValue;
-                    pixels[index + 2] = grayValue;
+                    pixel[0] = grayValue;
+                    pixel[1] = grayValue;
+                    pixel[2] = grayValue;
                 }
             }
         }

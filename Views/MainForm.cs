@@ -95,7 +95,7 @@ namespace HoughTransform.Views
         // Event handler for the "Start" button click
         private void StartButton_Click(object sender, EventArgs e)
         {
-            int tCount = threadCount.SelectedIndex; // Get the selected thread count (1-based index)
+            int tCount = Int32.Parse(threadCount.SelectedItem.ToString()); // Get the selected thread count (1-based index)
             if (tCount == -1)
             {
                 ErrorMessage("Please select a thread count.");
