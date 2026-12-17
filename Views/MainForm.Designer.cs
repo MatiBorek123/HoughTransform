@@ -36,7 +36,9 @@
             this.threadCount = new System.Windows.Forms.ComboBox();
             this.threadCountLabel = new System.Windows.Forms.Label();
             this.originalImage = new System.Windows.Forms.PictureBox();
+            this.ResultImage = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.originalImage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ResultImage)).BeginInit();
             this.SuspendLayout();
             // 
             // loadImageButton
@@ -115,7 +117,6 @@
             this.threadCountLabel.Size = new System.Drawing.Size(72, 13);
             this.threadCountLabel.TabIndex = 6;
             this.threadCountLabel.Text = "Thread Count";
-            this.threadCountLabel.Click += new System.EventHandler(this.ThreadCountLabel_Click);
             // 
             // originalImage
             // 
@@ -126,11 +127,21 @@
             this.originalImage.TabIndex = 7;
             this.originalImage.TabStop = false;
             // 
+            // ResultImage
+            // 
+            this.ResultImage.Location = new System.Drawing.Point(511, 239);
+            this.ResultImage.Name = "ResultImage";
+            this.ResultImage.Size = new System.Drawing.Size(194, 157);
+            this.ResultImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.ResultImage.TabIndex = 8;
+            this.ResultImage.TabStop = false;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.ResultImage);
             this.Controls.Add(this.originalImage);
             this.Controls.Add(this.threadCountLabel);
             this.Controls.Add(this.threadCount);
@@ -143,6 +154,7 @@
             this.Text = "GUI";
             this.Load += new System.EventHandler(this.MainForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.originalImage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ResultImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -158,5 +170,6 @@
         private System.Windows.Forms.ComboBox threadCount;
         private System.Windows.Forms.Label threadCountLabel;
         private System.Windows.Forms.PictureBox originalImage;
+        private System.Windows.Forms.PictureBox ResultImage;
     }
 }

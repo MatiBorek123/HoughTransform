@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace HoughTransform.Models
 {
+    /// <summary>
+    /// Represents an image model that handles loading and validating images.
+    /// </summary>
     public class ImageModel
     {
         // Constants for validation 
@@ -21,14 +24,20 @@ namespace HoughTransform.Models
         private static readonly byte[] PngSig = { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
         private static readonly byte[] BmpSig = { 0x42, 0x4D }; // "BM"
 
+        /// Enum to represent detected image formats
         private enum DetectedFormat { Unknown, Jpeg, Png, Bmp }
 
-        public Bitmap ImageLoaded { get; private set; }
+        /// Property to hold the loaded image
+        public Bitmap ImageLoaded { get; set; } = null;
 
         /// <summary>
         /// Validates an already opened image stream. The stream is NOT closed
         /// and its position is reset to 0 on success, so it can be passed to Load().
         /// </summary>
+        /// <param name="filePath">The path to the image file.</param>
+        /// <param name="fs">The file stream for the image file.</param>
+        /// <param name="errorMessage">The error message if validation fails.</param>
+        /// <returns>True if the image is valid, otherwise false.</returns>
         public bool IsImageValid(string filePath, FileStream fs, out string errorMessage)
         {
             errorMessage = string.Empty;
@@ -129,6 +138,11 @@ namespace HoughTransform.Models
             return true;
         }
 
+        /// <summary>
+        /// Detects the image format based on the magic bytes in the stream.
+        /// </summary>
+        /// <param name="s"></param>
+        /// <returns></returns>
         private static DetectedFormat DetectFormat(Stream s)
         {
             byte[] header = new byte[8];
@@ -149,6 +163,8 @@ namespace HoughTransform.Models
         /// Maps exceptions thrown while opening / reading / decoding an image to user-friendly messages.
         /// Order matters: IOException subclasses must be checked before IOException itself.
         /// </summary>
+        /// <param name="ex">The exception to describe.</param>
+        /// <returns>The user-friendly error message.</returns>
         private static string DescribeException(Exception ex)
         {
             if (ex is FileNotFoundException)
@@ -171,6 +187,11 @@ namespace HoughTransform.Models
             return $"Unexpected error while loading the image: {ex.Message}";
         }
 
+        /// <summary>
+        /// Loads an image from the provided file stream. The stream is NOT closed.
+        /// </summary>
+        /// <param name="fs"></param>
+        /// <returns></returns>
         public Bitmap Load(FileStream fs)
         {
             fs.Position = 0;
@@ -187,6 +208,12 @@ namespace HoughTransform.Models
             }
         }
 
+        /// <summary>
+        /// Attempts to load an image from the specified file path, validating it first.
+        /// </summary>
+        /// <param name="filePath"></param>
+        /// <param name="errorMessage"></param>
+        /// <returns></returns>
         public bool TryLoad(string filePath, out string errorMessage)
         {
             errorMessage = string.Empty;
@@ -196,6 +223,7 @@ namespace HoughTransform.Models
                 errorMessage = "No file selected.";
                 return false;
             }
+
 
             try
             {
