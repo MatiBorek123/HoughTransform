@@ -28,7 +28,7 @@ namespace HoughTransform.Models
         private enum DetectedFormat { Unknown, Jpeg, Png, Bmp }
 
         /// Property to hold the loaded image
-        public Bitmap ImageLoaded { get; private set; }
+        public Bitmap ImageLoaded { get; set; } = null;
 
         /// <summary>
         /// Validates an already opened image stream. The stream is NOT closed

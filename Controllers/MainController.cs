@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Drawing;
 using HoughTransform.Views;
 using HoughTransform.Models;
+using HoughTransform.Services;
 using System.Net;
 
 namespace HoughTransform.Controllers
@@ -20,16 +21,32 @@ namespace HoughTransform.Controllers
             imageModel = new ImageModel();
             mainForm = Form;
             mainForm.ImageLoadRequested += MainForm_ImageLoadRequested;
+            mainForm.StartProcessingRequested += MainForm_StartProcessingRequested;
         }
 
         private void MainForm_ImageLoadRequested(object sender, MainForm.ImageLoadRequestedEventArgs e)
         {
-            if(!imageModel.TryLoad(e.FilePath, out string errorMessage))
+            if (!imageModel.TryLoad(e.FilePath, out string errorMessage))
             {
                 mainForm.ErrorMessage(errorMessage);
                 return;
             }
-            mainForm.DisplayImage(imageModel.ImageLoaded);
+            Bitmap originalImage = imageModel.ImageLoaded;
+            mainForm.DisplayOriginalImage(originalImage);
+        }
+
+        private void MainForm_StartProcessingRequested(object sender, MainForm.StartProcessingRequestedEventArgs e)
+        {
+            if (imageModel.ImageLoaded == null)
+            {
+                mainForm.ErrorMessage("No image loaded. Please load an image before processing.");
+                return;
+            }
+
+            GrayScaleConverter converter = new GrayScaleConverter(imageModel.ImageLoaded, e.ThreadCount);
+
+            mainForm.DisplayResultImage(imageModel.ImageLoaded);
+
         }
     }
 }

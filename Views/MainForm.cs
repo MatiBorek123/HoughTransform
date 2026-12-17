@@ -77,9 +77,14 @@ namespace HoughTransform.Views
         }
 
         // Method to display an image in the PictureBox
-        public void DisplayImage(Bitmap image)
+        public void DisplayOriginalImage(Bitmap image)
         {
             originalImage.Image = new Bitmap(image); // Display the provided image in the PictureBox
+        }
+
+        public void DisplayResultImage(Bitmap image)
+        {
+            ResultImage.Image = new Bitmap(image); // Display the provided image in the PictureBox
         }
 
         public void ErrorMessage(string message)
@@ -125,10 +130,6 @@ namespace HoughTransform.Views
             });
         }
 
-        private void ThreadCountLabel_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
 
