@@ -14,8 +14,8 @@ namespace HoughTransform.Services
         public Point[] Edges { get; private set; }
         public SobelFilter(Bitmap img, int threads, int bytesPP, int threshold)
         {
-            int width = img.Width - 1;
-            int height = img.Height - 1;
+            int width = img.Width - 2;
+            int height = img.Height - 2;
             threads = Math.Min(threads, height);
 
             Rectangle rect = new Rectangle(0, 0, width, height);
