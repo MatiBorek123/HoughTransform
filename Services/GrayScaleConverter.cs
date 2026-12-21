@@ -7,36 +7,17 @@ namespace HoughTransform.Services
 {
     internal class GrayScaleConverter
     {
-        public GrayScaleConverter(Bitmap img, int threads)
+        public GrayScaleConverter(Bitmap img, int threads, int bytesPerPixel)
         {
-            if (threads < 1)
-                throw new ArgumentOutOfRangeException(nameof(threads));
-
             int width = img.Width;
             int height = img.Height;
 
             threads = Math.Min(threads, height);
 
-            int bytesPerPixel;
-
-            switch (img.PixelFormat)
-            {
-                case PixelFormat.Format24bppRgb:
-                    bytesPerPixel = 3;
-                    break;
-
-                case PixelFormat.Format32bppArgb:
-                case PixelFormat.Format32bppRgb:
-                    bytesPerPixel = 4;
-                    break;
-
-                default:
-                    throw new NotSupportedException(
-                        "Nieobsługiwany format obrazu.");
-            }
 
             Rectangle rect = new Rectangle(0, 0, width, height);
 
+            // Lock the bitmap's bits for read/write access
             BitmapData data = img.LockBits(
                 rect, ImageLockMode.ReadWrite, img.PixelFormat);
 
@@ -80,6 +61,8 @@ namespace HoughTransform.Services
                 img.UnlockBits(data);
             }
         }
+
+
 
         private unsafe void ConvertToGrayScale(
             IntPtr scan0, int stride, int width,

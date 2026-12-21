@@ -21,7 +21,7 @@ namespace HoughTransform
             Application.SetCompatibleTextRenderingDefault(false);
             
             var mainForm = new MainForm();
-            var controller = new MainController(mainForm);
+            new MainController(mainForm);
             Application.Run(mainForm);
         }
     }

@@ -43,7 +43,7 @@ namespace HoughTransform.Controllers
                 return;
             }
 
-            GrayScaleConverter converter = new GrayScaleConverter(imageModel.ImageLoaded, e.ThreadCount);
+            new GrayScaleConverter(imageModel.ImageLoaded, e.ThreadCount, imageModel.PixelFormatSize);
 
             mainForm.DisplayResultImage(imageModel.ImageLoaded);
 

@@ -28,6 +28,8 @@ namespace HoughTransform.Models
         /// Enum to represent detected image formats
         private enum DetectedFormat { Unknown, Jpeg, Png, Bmp }
 
+        public int PixelFormatSize = 0;
+
         /// Property to hold the loaded image
         public Bitmap ImageLoaded { get; set; } = null;
 
@@ -240,6 +242,26 @@ namespace HoughTransform.Models
                 return ImageLoaded;
             }
         }
+        /// <summary>
+        /// Calculates the number of bytes per pixel based on the image's pixel format.
+        /// </summary>
+        /// <param name="pixelFormat"></param>
+        /// <returns></returns>
+        /// <exception cref="NotSupportedException"></exception>
+        private int CalculatePixelFormatSize(PixelFormat pixelFormat)
+        {
+            switch (pixelFormat)
+            {
+                case PixelFormat.Format24bppRgb:
+                    return 3;
+                case PixelFormat.Format32bppArgb:
+                case PixelFormat.Format32bppRgb:
+                    return 4;
+                default:
+                    throw new NotSupportedException(
+                        "Nieobsługiwany format obrazu.");
+            }
+        }
 
         /// <summary>
         /// Attempts to load an image from the specified file path, validating it first.
@@ -258,6 +280,8 @@ namespace HoughTransform.Models
             }
 
 
+
+
             try
             {
                 // Open errors (deleted file, no permissions, file in use) end up in the catch below
@@ -269,6 +293,8 @@ namespace HoughTransform.Models
                     }
 
                     Load(fs);
+
+                    PixelFormatSize = CalculatePixelFormatSize(ImageLoaded.PixelFormat);
                 }
                 return true;
             }
