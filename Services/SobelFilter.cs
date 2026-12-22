@@ -14,8 +14,8 @@ namespace HoughTransform.Services
         public Point[] Edges { get; private set; }
         public SobelFilter(Bitmap img, int threads, int bytesPP, int threshold)
         {
-            int width = img.Width - 2;
-            int height = img.Height - 2;
+            int width = img.Width;
+            int height = img.Height;
             threads = Math.Min(threads, height);
 
             Rectangle rect = new Rectangle(0, 0, width, height);
@@ -98,7 +98,7 @@ namespace HoughTransform.Services
                 byte* top = current - stride;
                 byte* bottom = current + stride;
 
-                for (int x = 0; x < width; x++)
+                for (int x = 1; x < width - 1; x++)
                 {
                     /*
                      * Sobel operator kernels:
@@ -112,7 +112,7 @@ namespace HoughTransform.Services
 
                     int gx = -top[-bPP] + top[bPP]
                         + -2 * current[-bPP] + 2 * current[bPP]
-                        + -top[0] + top[0];
+                        + -bottom[-bPP] + bottom[bPP];
 
                     int gy = top[-bPP] + 2 * top[0] + top[bPP]
                         - bottom[-bPP] - 2 * bottom[0] - bottom[bPP];

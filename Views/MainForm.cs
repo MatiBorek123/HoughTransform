@@ -96,11 +96,6 @@ namespace HoughTransform.Views
         private void StartButton_Click(object sender, EventArgs e)
         {
             int tCount = Int32.Parse(threadCount.SelectedItem.ToString()); // Get the selected thread count (1-based index)
-            if (tCount == -1)
-            {
-                ErrorMessage("Please select a thread count.");
-                return;
-            }
             int sThreshold = 100; // Default Sobel threshold TODO: Add a way to set this value in the UI
             int hThreshold = 100; // Default Hough threshold TODO: Add a way to set this value in the UI
             int library = libraryPick.SelectedItems.Count;

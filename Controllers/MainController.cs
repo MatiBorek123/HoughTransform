@@ -37,6 +37,12 @@ namespace HoughTransform.Controllers
 
         private void MainForm_StartProcessingRequested(object sender, MainForm.StartProcessingRequestedEventArgs e)
         {
+            if (e.ThreadCount <= 0)
+            {
+                mainForm.ErrorMessage("Please select a valid thread count.");
+                return;
+            }
+
             if (imageModel.ImageLoaded == null)
             {
                 mainForm.ErrorMessage("No image loaded. Please load an image before processing.");

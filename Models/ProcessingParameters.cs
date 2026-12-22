@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HoughTransform.Models
+﻿namespace HoughTransform.Models
 {
     /// <summary>
     /// Represents the parameters for image processing.
@@ -30,5 +24,7 @@ namespace HoughTransform.Models
             SobelThreshold = SThreshold;
             HoughThreshold = HThreshold;
         }
+
+
     }
 }
