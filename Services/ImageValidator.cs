@@ -30,9 +30,7 @@ namespace HoughTransform.Services
                 return false;
             }
 
-            if (stream == null ||
-                !stream.CanRead ||
-                !stream.CanSeek)
+            if (stream == null || !stream.CanRead || !stream.CanSeek)
             {
                 errorMessage = "The image stream is unavailable.";
                 return false;
@@ -68,14 +66,11 @@ namespace HoughTransform.Services
 
             string extension = Path.GetExtension(filePath);
 
-            ImageFormat expectedFormat =
-                GetExpectedFormat(extension);
+            ImageFormat expectedFormat = GetExpectedFormat(extension);
 
             if (expectedFormat == null)
             {
-                errorMessage =
-                    "Unsupported format. Allowed: JPG, JPEG, PNG, BMP.";
-
+                errorMessage = "Unsupported format. Allowed: JPG, JPEG, PNG, BMP.";
                 return false;
             }
 
@@ -83,9 +78,7 @@ namespace HoughTransform.Services
 
             if (!expectedFormat.Equals(detectedFormat))
             {
-                errorMessage =
-                    "File content does not match its extension.";
-
+                errorMessage = "File content does not match its extension.";
                 return false;
             }
 
@@ -111,9 +104,7 @@ namespace HoughTransform.Services
 
             if (fileSize > MaxFileSizeBytes)
             {
-                errorMessage =
-                    $"File is too large ({fileSize / 1048576d:F2} MiB). Maximum size is {MaxFileSizeBytes / 1048576} MiB.";
-
+                errorMessage = $"File is too large ({fileSize / 1048576d:F2} MiB). Maximum size is {MaxFileSizeBytes / 1048576} MiB.";
                 return false;
             }
 
@@ -177,7 +168,11 @@ namespace HoughTransform.Services
 
         private static bool MatchesSignature(byte[] header, int bytesRead, byte[] signature)
         {
-            return bytesRead >= signature.Length && header.Take(signature.Length).SequenceEqual(signature);
+            if (bytesRead >= signature.Length && header.Take(signature.Length).SequenceEqual(signature))
+            { 
+                return true; 
+            }
+            return false;
         }
 
         private static bool IsImageDataValid(Stream stream, ImageFormat expectedFormat, out string errorMessage)
@@ -190,29 +185,22 @@ namespace HoughTransform.Services
                 {
                     if (!image.RawFormat.Equals(expectedFormat))
                     {
-                        errorMessage =
-                            "Decoded image format is invalid.";
-
+                        errorMessage = "Decoded image format is invalid.";
                         return false;
                     }
 
-                    return AreDimensionsValid(
-                        image.Width,
-                        image.Height,
-                        out errorMessage);
+                    return AreDimensionsValid(image.Width, image.Height, out errorMessage);
                 }
             }
             catch (OutOfMemoryException)
             {
                 errorMessage = "The image is corrupted or there is insufficient memory to load it.";
-
                 return false;
             }
         }
 
         private static bool AreDimensionsValid(int width, int height, out string errorMessage)
         {
-            errorMessage = string.Empty;
 
             if (width <= 0 || height <= 0)
             {
@@ -222,11 +210,7 @@ namespace HoughTransform.Services
 
             if (width > MaxWidth || height > MaxHeight)
             {
-                errorMessage =
-                    $"Image dimensions are too large " +
-                    $"({width}x{height}). " +
-                    $"Maximum: {MaxWidth}x{MaxHeight}.";
-
+                errorMessage = $"Image dimensions are too large ({width}x{height}). Maximum: {MaxWidth}x{MaxHeight}.";
                 return false;
             }
 
@@ -234,13 +218,11 @@ namespace HoughTransform.Services
 
             if (pixelCount > MaxPixelCount)
             {
-                errorMessage =
-                    $"Image has too many pixels ({pixelCount:N0}). " +
-                    $"Maximum: {MaxPixelCount:N0}.";
-
+                errorMessage =$"Image has too many pixels ({pixelCount:N0}). Maximum: {MaxPixelCount:N0}.";
                 return false;
             }
 
+            errorMessage = string.Empty;
             return true;
         }
     }
